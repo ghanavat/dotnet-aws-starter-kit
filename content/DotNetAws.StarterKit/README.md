@@ -541,7 +541,7 @@ Bootstrapping is normally required only once for each AWS account and Region. Bo
 Deploy all application stacks:
 
 ```bash
-cdk deploy 'Dev/*' --parameters "<IdentityStackName>:TrustedClientPrincipalArn:<TrustedArn>"
+cdk deploy 'Dev/*' --parameters IdentityStackName:TrustedClientPrincipalArn=TrustedArn
 ```
 
 You can obtain your ARN via this command, and replace the TrustedArn with the value under Arn returned from the command:

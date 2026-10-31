@@ -272,7 +272,7 @@ The stacks are defined in `src/Framework/Ghanavats.DotnetAws.IaC/Stacks`.
 Deploy all application stacks:
 
 ```bash
-cdk deploy 'Dev/*' --parameters "<IdentityStackName>:TrustedClientPrincipalArn:<TrustedArn>"
+cdk deploy 'Dev/*' --parameters IdentityStackName:TrustedClientPrincipalArn=TrustedArn
 ```
 
 Deploy specific stack by name. 
@@ -433,15 +433,13 @@ Dev/IAMStack (Dev-IAMStack)
 Deploy the Stage and pass the parameter specifically to the deployed IAM stack:
 
 ```bash
-cdk deploy 'Dev/*' \
-  --parameters 'Dev-IAMStack:TrustedClientPrincipalArn=arn:aws:iam::123456789012:role/MyDeveloperRole'
+cdk deploy 'Dev/*' --parameters Dev-IAMStack:TrustedClientPrincipalArn=arn:aws:iam::123456789012:role/MyDeveloperRole
 ```
 
 For an IAM user:
 
 ```bash
-cdk deploy 'Dev/*' \
-  --parameters 'Dev-IAMStack:TrustedClientPrincipalArn=arn:aws:iam::123456789012:user/username'
+cdk deploy 'Dev/*' --parameters Dev-IAMStack:TrustedClientPrincipalArn=arn:aws:iam::123456789012:user/username
 ```
 
 Replace `Dev-IAMStack` with the deployed stack name shown in parentheses by `cdk list`.

@@ -65,7 +65,7 @@ public sealed class ApiServiceConstruct : Construct
         props.Table.GrantReadWriteData(LambdaFunction);
 
         // used to make sure each CDK synthesis produces a different Version
-        var alias = new Alias(this, $"{id}_LambdaAlias", new AliasProps
+        var devAlias = new Alias(this, $"{id}_LambdaAlias", new AliasProps
         {
             AliasName = "Dev",
             Version = LambdaFunction.CurrentVersion,
@@ -74,18 +74,20 @@ public sealed class ApiServiceConstruct : Construct
 
         _ = new LambdaDeploymentGroup(this, $"{id}_LambdaDeploymentGroup", new LambdaDeploymentGroupProps
         {
-            Alias = alias,
+            Alias = devAlias,
             DeploymentConfig = LambdaDeploymentConfig.ALL_AT_ONCE
         });
 
-        CreateRestApi(this, id, props.Settings.Name, LambdaFunction);
+        CreateRestApi(this, id, props.Settings.Name, devAlias);
     }
 
-    private void CreateRestApi(Construct scope, string id, string environmentName, IFunction lambdaFunction)
+    private void CreateRestApi(Construct scope, string id, string environmentName, IFunction alias)
     {
+        /*TODO: Add IAM Role for Api Gateway to invoke Lambda function.*/
+        
         var restApiProps = new LambdaRestApiProps
         {
-            Handler = lambdaFunction,
+            Handler = alias,
             Proxy = true,
             RestApiName = "Ghanavats.DotnetAws.Api",
             Description = "API Gateway to interact with Lambda Rest API",
