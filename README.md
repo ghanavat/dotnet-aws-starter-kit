@@ -79,7 +79,7 @@ and verify that both architecture choices generate, restore, build, and test suc
 
 The following advanced topics are not included in this starter kit. 
 
-**Need these in production?** [Book a 30 mins free call](https://bookings.cloud.microsoft/book/AWSArchitectureConsultancy@ghanavats.tech/?ismsaljsauthenabled=true) with me to discuss your requirements 
+**Need these in production?** [Book a 30 mins free call](https://bookings.cloud.microsoft/book/Bookings@ghanavats.tech/?ismsaljsauthenabled) with me to discuss your requirements 
 and get a quote for a commercial edition of this starter kit.
 
 * Deep observability and monitoring
